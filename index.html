@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="./assets/css/style.css">
+    <title>Food Order Management System</title>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Food Order Management System</h2>
+
+        <!-- Food Order Form -->
+
+        <form id="foodForm">
+
+            <input type="text" id="customerName" placeholder="Customer Name" required>
+
+            <input type="text" id="foodName" placeholder="Food Name" required>
+
+            <input type="number" id="foodPrice" placeholder="Food Price" required>
+
+            <input type="number" id="quantity" placeholder="Quantity" required>
+
+            <select id="orderStatus" required>
+                <option value="">Select Order Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Delivered">Delivered</option>
+            </select>
+
+            <button type="submit" id="submitBtn">Add Order</button>
+
+        </form>
+
+        <!-- Order Table -->
+
+        <h3>Food Order List</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Customer</th>
+                    <th>Food</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="foodContainer"></tbody>
+
+        </table>
+
+    </div>
+
+  <script src="./assets/js/app.js"></script>
+
+</body>
+
+</html>
