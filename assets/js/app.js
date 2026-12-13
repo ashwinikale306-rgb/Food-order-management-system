@@ -17,10 +17,10 @@ function saveData() {
 }
 
 
-// READ
-function createTable(arr) {
-    let result = '';
 
+// READ
+function createTable(arr){
+    let result = '';
     arr.forEach((food, i) => {
         result += `
             <tr>
@@ -46,3 +46,39 @@ function createTable(arr) {
 }
 
 createTable(foodArr);
+
+// DELETE
+function onDelete(btn) {
+
+    let getConfirm = confirm('Are you sure you want to delete?');
+
+    if (getConfirm) {
+
+        let delete_ID = btn.getAttribute('data-id');
+
+        let deleteIndex = foodArr.findIndex(
+            food => food.id == delete_ID
+        );
+
+        if (deleteIndex === -1) return;
+
+        foodArr.splice(deleteIndex,1);
+
+        saveData();
+
+        createTable(foodArr);
+
+        if (update_Id == delete_ID) {
+            update_Id = null;
+            foodForm.reset();
+            submitBtn.innerText = 'Add Order';
+        }
+    }
+}
+
+
+
+
+
+
+
