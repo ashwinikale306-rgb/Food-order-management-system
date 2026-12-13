@@ -46,3 +46,26 @@ function createTable(arr) {
 }
 
 createTable(foodArr);
+
+//create 
+
+function onSubmit(e) {
+     e.preventDefault();
+
+    // Get input values and create object
+    let foodObj = {
+        customerName: customerNameControl.value,
+        foodName: foodNameControl.value,
+        foodPrice: Number(foodPriceControl.value),
+        quantity: Number(quantityControl.value),
+        orderStatus: orderStatusControl.value
+    };
+
+    foodArr.push(foodObj);
+
+    createTable(foodArr);
+      foodForm.reset();
+}
+
+
+foodForm.addEventListener('submit', onSubmit);
