@@ -46,3 +46,4 @@ function createTable(arr) {
 }
 
 createTable(foodArr);
+console.log("hello")
