@@ -17,10 +17,10 @@ function saveData() {
 }
 
 
-
 // READ
-function createTable(arr){
+function createTable(arr) {
     let result = '';
+
     arr.forEach((food, i) => {
         result += `
             <tr>
@@ -47,38 +47,67 @@ function createTable(arr){
 
 createTable(foodArr);
 
-// DELETE
-function onDelete(btn) {
 
-    let getConfirm = confirm('Are you sure you want to delete?');
+// CREATE + UPDATE
+function onSubmit(e) {
+    e.preventDefault();
 
-    if (getConfirm) {
+    let foodObj = {
+        customerName: customerNameControl.value,
+        foodName: foodNameControl.value,
+        foodPrice: foodPriceControl.value,
+        quantity: quantityControl.value,
+        orderStatus: orderStatusControl.value
+    };
 
-        let delete_ID = btn.getAttribute('data-id');
+    if (update_Id) {
+        let index = foodArr.findIndex(food => food.id == update_Id);
+        foodArr[index] = { ...foodObj, id: update_Id };
 
-        let deleteIndex = foodArr.findIndex(
-            food => food.id == delete_ID
-        );
+        update_Id = null;
+        submitBtn.innerText = 'Add Order';
 
-        if (deleteIndex === -1) return;
-
-        foodArr.splice(deleteIndex,1);
-
-        saveData();
-
-        createTable(foodArr);
-
-        if (update_Id == delete_ID) {
-            update_Id = null;
-            foodForm.reset();
-            submitBtn.innerText = 'Add Order';
-        }
+    } else {
+        foodObj.id = Date.now();
+        foodArr.push(foodObj);
     }
+
+    saveData();
+    createTable(foodArr);
+    foodForm.reset();
 }
 
 
+// EDIT
+function onEdit(btn) {
+    let id = btn.getAttribute('data-id');
+    update_Id = id;
+
+    let food = foodArr.find(food => food.id == id);
+
+    customerNameControl.value = food.customerName;
+    foodNameControl.value = food.foodName;
+    foodPriceControl.value = food.foodPrice;
+    quantityControl.value = food.quantity;
+    orderStatusControl.value = food.orderStatus;
+
+    submitBtn.innerText = 'Update Order';
+}
 
 
+// DELETE
+function onDelete(btn) {
+    let id = btn.getAttribute('data-id');
 
+    if (!confirm('Delete this order?')) return;
 
+    let index = foodArr.findIndex(food => food.id == id);
 
+    if (index !== -1) {
+        foodArr.splice(index, 1);
+        saveData();
+        createTable(foodArr);
+    }
+}
+
+foodForm.addEventListener('submit', onSubmit);
