@@ -1,3 +1,4 @@
+
 const foodForm = document.getElementById('foodForm');
 const foodContainer = document.getElementById('foodContainer');
 
@@ -12,6 +13,8 @@ const submitBtn = document.getElementById('submitBtn');
 let foodArr = JSON.parse(localStorage.getItem('foodArr')) || [];
 let update_Id = null;
 
+
+// SAVE DATA
 function saveData() {
     localStorage.setItem('foodArr', JSON.stringify(foodArr));
 }
@@ -33,10 +36,12 @@ function createTable(arr) {
                 <td>${food.orderStatus}</td>
                 <td>
                     <button class="btn btn-primary btn-sm"
-                        onclick="onEdit(this)" data-id="${food.id}">Edit</button>
+                        onclick="onEdit(this)" 
+                        data-id="${food.id}">Edit</button>
 
                     <button class="btn btn-danger btn-sm"
-                        onclick="onDelete(this)" data-id="${food.id}">Delete</button>
+                        onclick="onDelete(this)" 
+                        data-id="${food.id}">Delete</button>
                 </td>
             </tr>
         `;
@@ -53,37 +58,59 @@ function onSubmit(e) {
     e.preventDefault();
 
     let foodObj = {
-        customerName: customerNameControl.value,
-        foodName: foodNameControl.value,
-        foodPrice: foodPriceControl.value,
-        quantity: quantityControl.value,
+        customerName: customerNameControl.value.trim(),
+        foodName: foodNameControl.value.trim(),
+        foodPrice: Number(foodPriceControl.value),
+        quantity: Number(quantityControl.value),
         orderStatus: orderStatusControl.value
     };
 
-    if (update_Id) {
-        let index = foodArr.findIndex(food => food.id == update_Id);
-        foodArr[index] = { ...foodObj, id: update_Id };
+    if (update_Id !== null) {
 
-        update_Id = null;
-        submitBtn.innerText = 'Add Order';
+        let index = foodArr.findIndex(
+            food => String(food.id) === String(update_Id)
+        );
+
+        if (index === -1) {
+            alert("Order not found!");
+            return;
+        }
+
+        foodArr[index] = {
+            ...foodArr[index],
+            ...foodObj
+        };
 
     } else {
+
         foodObj.id = Date.now();
         foodArr.push(foodObj);
+
     }
 
     saveData();
     createTable(foodArr);
+
     foodForm.reset();
+
+    update_Id = null;
+    submitBtn.innerText = 'Add Order';
 }
 
 
 // EDIT
-function onEdit(btn) {
-    let id = btn.getAttribute('data-id');
-    update_Id = id;
+function onEdit(button) {
 
-    let food = foodArr.find(food => food.id == id);
+    const id = button.getAttribute('data-id');
+
+    const food = foodArr.find(
+        item => String(item.id) === String(id)
+    );
+
+    if (!food) {
+        alert("Order not found!");
+        return;
+    }
 
     customerNameControl.value = food.customerName;
     foodNameControl.value = food.foodName;
@@ -91,23 +118,34 @@ function onEdit(btn) {
     quantityControl.value = food.quantity;
     orderStatusControl.value = food.orderStatus;
 
+    update_Id = food.id;
+
     submitBtn.innerText = 'Update Order';
 }
 
 
 // DELETE
-function onDelete(btn) {
-    let id = btn.getAttribute('data-id');
+function onDelete(button) {
 
-    if (!confirm('Delete this order?')) return;
+    let id = button.getAttribute('data-id');
 
-    let index = foodArr.findIndex(food => food.id == id);
+    if (!confirm('Delete this order?')) {
+        return;
+    }
+
+    let index = foodArr.findIndex(
+        food => String(food.id) === String(id)
+    );
 
     if (index !== -1) {
+
         foodArr.splice(index, 1);
+
         saveData();
         createTable(foodArr);
     }
 }
 
+
+// FORM EVENT
 foodForm.addEventListener('submit', onSubmit);
